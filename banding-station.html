@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Easterwood Banding Station | Butler Lab</title>
+<meta content="The Easterwood Banding Station is a year-round bird banding station at the Ecology &amp; Natural Resources Teaching Area (ENRTA) at Texas A&amp;M University, offering hands-on training in bird research." name="description"/>
+<meta content="bird banding, Texas A&amp;M, ENRTA, College Station, Brazos County, undergraduate research, ornithology" name="keywords"/>
+<!-- Favicons -->
+<link href="assets/img/favicon.png" rel="icon"/>
+<link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon"/>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet"/>
+<!-- Vendor CSS Files -->
+<link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"/>
+<link href="assets/vendor/aos/aos.css" rel="stylesheet"/>
+<link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet"/>
+<link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet"/>
+<!-- Main CSS File -->
+<link href="assets/css/main.css" rel="stylesheet"/>
+<!-- Page-specific styles for the banding station page (uses the site's color variables) -->
+<style>
+  .page-title.banding-banner {
+    padding: 190px 0 90px 0;
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.55)), url("assets/img/banding/station-sunrise_full.jpg") center 40% / cover no-repeat;
+  }
+  .page-title.banding-banner .lead { max-width: 720px; margin: 0 auto 18px auto; font-size: 18px; }
+  .page-title.banding-banner .breadcrumbs a { color: #ffffff; }
+  .page-title.banding-banner .breadcrumbs a:hover { color: var(--accent-color); }
+
+  .stat-tile {
+    background: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+    border-radius: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    height: 100%;
+  }
+  .stat-tile .num { font-family: var(--heading-font); font-size: 40px; font-weight: 700; color: var(--accent-color); line-height: 1.1; }
+  .stat-tile .label { font-size: 15px; color: color-mix(in srgb, var(--default-color), transparent 25%); }
+  .stats-note { font-size: 14px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
+
+  .glance-list { list-style: none; padding: 0; margin: 0; }
+  .glance-list li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 90%); }
+  .glance-list li:last-child { border-bottom: 0; }
+  .glance-list i { color: var(--accent-color); font-size: 20px; line-height: 1.3; }
+  .glance-list strong { display: block; color: var(--heading-color); }
+
+  .species-bar { display: grid; grid-template-columns: minmax(150px, 230px) 1fr 44px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 15px; }
+  .species-bar .track { background: color-mix(in srgb, var(--accent-color), transparent 88%); border-radius: 4px; height: 14px; overflow: hidden; }
+  .species-bar .fill { background: var(--accent-color); height: 100%; border-radius: 4px; }
+  .species-bar .count { text-align: right; font-weight: 500; }
+  @media (max-width: 575px) {
+    .species-bar { grid-template-columns: 1fr 44px; }
+    .species-bar .track { grid-column: 1 / -1; grid-row: 2; }
+  }
+
+  .capture-card {
+    background: var(--surface-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .capture-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 35%; }
+  .capture-card .noimg { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--accent-color), transparent 92%); color: var(--accent-color); font-size: 56px; }
+  .capture-card .body { padding: 20px; }
+  .capture-card .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-color); margin-bottom: 6px; }
+  .capture-card h3 { font-size: 20px; margin-bottom: 10px; }
+  .capture-card p { margin-bottom: 0; font-size: 15px; }
+
+  .involve-steps h3 { font-size: 20px; margin-top: 8px; }
+  .btn-banding {
+    display: inline-block;
+    background: var(--accent-color);
+    color: var(--contrast-color);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-family: var(--heading-font);
+    font-weight: 600;
+  }
+  .btn-banding:hover { background: color-mix(in srgb, var(--accent-color), transparent 15%); color: var(--contrast-color); }
+
+  .person-card { display: flex; gap: 20px; align-items: flex-start; }
+  .person-card img { width: 140px; height: 140px; object-fit: cover; border-radius: 50%; flex-shrink: 0; }
+  @media (max-width: 575px) { .person-card { flex-direction: column; } }
+
+  .banding-gallery a { display: block; overflow: hidden; border-radius: 6px; }
+  .banding-gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.3s; }
+  .banding-gallery a:hover img { transform: scale(1.04); }
+  .banding-gallery .caption { font-size: 14px; margin-top: 8px; }
+  .banding-gallery .caption span { display: block; font-size: 13px; color: color-mix(in srgb, var(--default-color), transparent 40%); }
+</style>
+</head>
+<body class="banding-station-page">
+<header class="header d-flex align-items-center fixed-top" id="header">
+<div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+<a class="logo d-flex align-items-center" href="index.html">
+<h1 class="sitename">Butler Lab</h1>
+</a>
+<nav class="navmenu" id="navmenu">
+<ul>
+<li><a href="index.html#hero">Home</a></li>
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#team">Team</a></li>
+<li><a href="index.html#publications">Publications</a></li>
+<li><a href="index.html#Opportunities">Opportunities</a></li>
+<li><a class="active" href="banding-station.html">Banding Station</a></li>
+<li><a href="index.html#classes">Classes</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+<li><a href="index.html#gallery">Gallery</a></li>
+</ul>
+<i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+</nav>
+</div>
+</header>
+
+<main class="main">
+
+<!-- Page Title / Banner -->
+<div class="page-title dark-background banding-banner">
+  <div class="container">
+    <h1>Easterwood Banding Station</h1>
+    <p class="lead">Hands-on bird research and long-term monitoring at the Ecology &amp; Natural Resources Teaching Area, Texas A&amp;M University</p>
+    <nav class="breadcrumbs">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li class="current">Banding Station</li>
+      </ol>
+    </nav>
+  </div>
+</div><!-- End Page Title -->
+
+<!-- About the Station -->
+<section class="section" id="station-about">
+  <div class="container">
+    <div class="row align-items-center gy-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-6">
+        <p>The Easterwood Banding Station, located at the Ecology &amp; Natural Resources Teaching Area (ENRTA) in College Station, Texas, was established in fall 2024 to provide undergraduate students with hands-on experience in bird research and contribute to long-term monitoring efforts.</p>
+        <p>Bird banding involves safely capturing birds and fitting them with lightweight aluminum leg bands, each bearing a unique identification number. When a banded bird is encountered again, researchers can use this information to better understand bird movements, longevity, and migration patterns.</p>
+        <p>The station focuses on <strong>site fidelity</strong> (whether birds return to the same location) and <strong>residence time</strong> (how long birds remain at a particular site). It gives undergraduate students practical experience in bird research while contributing to ongoing data collection on local and migratory birds.</p>
+        <p><a class="btn-banding mt-2" href="#get-involved">Get involved</a></p>
+      </div>
+      <div class="col-lg-6">
+        <img alt="Open grassland and trees at the Ecology and Natural Resources Teaching Area" class="img-fluid rounded shadow" src="assets/img/banding/station-field_full.jpg"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results to Date -->
+<!-- TO UPDATE: change the four numbers and the "as of" date below each season. -->
+<section class="section light-background" id="results">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Results to Date</h2>
+  </div>
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+      <div class="col-6 col-lg-3"><div class="stat-tile"><div class="num">923</div><div class="label">Birds banded</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-tile"><div class="num">213</div><div class="label">Recaptures</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-tile"><div class="num">80</div><div class="label">Species captured</div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat-tile"><div class="num">22</div><div class="label">Participants</div></div></div>
+    </div>
+    <p class="stats-note text-center mt-3 mb-0">Totals as of October 29, 2026. The station began operating on October 31, 2024.</p>
+
+    <div class="row gy-5 mt-3">
+      <!-- Station at a glance -->
+      <div class="col-lg-5">
+        <h3 class="mb-3">Station at a Glance</h3>
+        <ul class="glance-list">
+          <li><i class="bi bi-geo-alt"></i><div><strong>Location</strong>Ecology &amp; Natural Resources Teaching Area (ENRTA), College Station, Texas</div></li>
+          <li><i class="bi bi-calendar-event"></i><div><strong>Established</strong>October 2024</div></li>
+          <li><i class="bi bi-clock"></i><div><strong>Schedule</strong>Year-round, usually once a week. Sessions start 30 minutes before sunrise and last 3–4 hours.</div></li>
+          <li><i class="bi bi-grid-3x3"></i><div><strong>Nets</strong>9 mist nets (five 12 m and four 6 m)</div></li>
+          <li><i class="bi bi-journal-check"></i><div><strong>Protocol</strong>Closely follows the MAPS (Monitoring Avian Productivity and Survivorship) protocol, modified to fit around class schedules</div></li>
+          <li><i class="bi bi-shield-check"></i><div><strong>Permit</strong>Banding is conducted under the federal master banding permit held by <a href="index.html#chris">Dr. Chris Butler</a>. Records are submitted to the USGS Bird Banding Laboratory.</div></li>
+        </ul>
+      </div>
+      <!-- Top species -->
+      <!-- TO UPDATE: bar widths are each count divided by the top count (142), as a percentage. -->
+      <div class="col-lg-7">
+        <h3 class="mb-3">Most-Captured Species</h3>
+        <div class="species-bar"><span>Northern Cardinal</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="count">142</span></div>
+        <div class="species-bar"><span>Common Yellowthroat</span><div class="track"><div class="fill" style="width:71.1%"></div></div><span class="count">101</span></div>
+        <div class="species-bar"><span>Lincoln’s Sparrow</span><div class="track"><div class="fill" style="width:60.6%"></div></div><span class="count">86</span></div>
+        <div class="species-bar"><span>Painted Bunting</span><div class="track"><div class="fill" style="width:46.5%"></div></div><span class="count">66</span></div>
+        <div class="species-bar"><span>White-eyed Vireo</span><div class="track"><div class="fill" style="width:37.3%"></div></div><span class="count">53</span></div>
+        <div class="species-bar"><span>Ruby-crowned Kinglet</span><div class="track"><div class="fill" style="width:35.9%"></div></div><span class="count">51</span></div>
+        <div class="species-bar"><span>Yellow-rumped (Myrtle) Warbler</span><div class="track"><div class="fill" style="width:34.5%"></div></div><span class="count">49</span></div>
+        <div class="species-bar"><span>Gray Catbird</span><div class="track"><div class="fill" style="width:25.4%"></div></div><span class="count">36</span></div>
+        <div class="species-bar"><span>Blue-gray Gnatcatcher</span><div class="track"><div class="fill" style="width:24.6%"></div></div><span class="count">35</span></div>
+        <div class="species-bar"><span>Carolina Chickadee</span><div class="track"><div class="fill" style="width:23.9%"></div></div><span class="count">34</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notable Captures -->
+<section class="section" id="notable-captures">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Notable Captures</h2>
+    <p>A few of the birds that have made the station memorable.</p>
+  </div>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="capture-card">
+          <a class="glightbox" data-gallery="captures" data-title="Black-capped Vireo, May 2025. Photo: Brady Schwab" href="assets/img/banding/black-capped-vireo_full.jpg"><img alt="Second-year female Black-capped Vireo held in hand" src="assets/img/banding/black-capped-vireo_thumb.jpg"/></a>
+          <div class="body">
+            <span class="tag">A county first</span>
+            <h3>Black-capped Vireo</h3>
+            <p>On May 1, 2025, we captured a second-year female Black-capped Vireo, the first documented record of this species in Brazos County. We could not band her because the species is listed as endangered in Texas, but the encounter was an exciting and unexpected one for the station.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="capture-card">
+          <a class="glightbox" data-gallery="captures" data-title="Cerulean Warbler, May 2025. Photo: Aeris Clarkson" href="assets/img/banding/cerulean-warbler_full.jpg"><img alt="After-second-year female Cerulean Warbler held in hand" src="assets/img/banding/cerulean-warbler_thumb.jpg"/></a>
+          <div class="body">
+            <span class="tag">A rare migrant</span>
+            <h3>Cerulean Warbler</h3>
+            <p>On May 5, 2025, we captured and banded an after-second-year female Cerulean Warbler. She was the first Cerulean Warbler banded in Brazos County and one of relatively few banding records of the species from inland Texas.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+        <div class="capture-card">
+          <a class="glightbox" data-gallery="captures" data-title="Ash-throated Flycatcher, October 2025. Photo: Brady Schwab" href="assets/img/banding/ash-throated-flycatcher_full.jpg"><img alt="Ash-throated Flycatcher held in hand against a blue sky" src="assets/img/banding/ash-throated-flycatcher_thumb.jpg"/></a>
+          <div class="body">
+            <span class="tag">An unexpected capture</span>
+            <h3>Ash-throated Flycatcher</h3>
+            <p>We captured and banded an after-hatch-year male Ash-throated Flycatcher, a species rarely encountered in Brazos County. He was the first of his species banded in the county.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="capture-card">
+          <div class="body">
+            <span class="tag"><i class="bi bi-arrow-repeat"></i> A familiar face</span>
+            <h3>Northern Cardinal</h3>
+            <p>On January 16, 2025, we captured a male Northern Cardinal that was already wearing a band. After reporting the band number, we learned he had originally been banded on May 20, 2021, as an after-hatch-year bird, making him at least four and a half years old when we first met him. We have continued to recapture him periodically, and he has become a regular visitor to the station.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="capture-card">
+          <div class="body">
+            <span class="tag"><i class="bi bi-graph-up-arrow"></i> Refueling quickly</span>
+            <h3>Ovenbird</h3>
+            <p>On April 30, 2025, we banded a second-year Ovenbird weighing 16 grams. When we recaptured the same bird one week later, on May 7, it weighed 23 grams, a gain of nearly 44% of its original body weight. It was a striking glimpse of how quickly a migrating bird can rebuild its body condition while stopping over to refuel.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Get Involved -->
+<section class="section light-background" id="get-involved">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Get Involved</h2>
+    <p>No previous experience is required!</p>
+  </div>
+  <div class="container">
+    <div class="row gy-4 align-items-start" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-7 involve-steps">
+        <h3>Who can join</h3>
+        <p>The Easterwood Banding Station welcomes undergraduate students, graduate students, and community members interested in participating in bird research. Participants learn about the birds that use the Ecology &amp; Natural Resources Teaching Area and contribute to ongoing monitoring efforts. Priority is given to participants interested in developing their own research projects or gaining hands-on experience for future careers in wildlife research and conservation.</p>
+
+        <h3>What you’ll learn</h3>
+        <p>On a first visit, participants receive an introduction to station procedures and watch how birds are identified, banded, measured, and released. Beginners can help record data and accompany experienced banders on net checks. With continued participation and supervised training, volunteers can develop skills in bird identification, safe handling, extracting birds from mist nets, determining age and sex, and taking measurements. Responsibilities grow as participants gain experience and demonstrate proficiency.</p>
+
+        <h3>What to bring</h3>
+        <p>Wear closed-toe shoes and clothing suitable for walking through vegetation and spending several hours outdoors. Bring drinking water, insect repellent, and layers appropriate for the weather. A headlamp is helpful for arriving before sunrise. Sessions are canceled or shortened during rain, strong winds, or other unsuitable conditions.</p>
+
+        <h3>How to sign up</h3>
+        <p>Email the station to get involved. You’ll receive session details and the exact meeting location after signing up. Banding takes place throughout the year, generally once a week, with dates varying according to staff availability and weather.</p>
+        <p><a class="btn-banding" href="mailto:easterwoodbandingstation@gmail.com"><i class="bi bi-envelope"></i> easterwoodbandingstation@gmail.com</a></p>
+      </div>
+      <div class="col-lg-5">
+        <a class="glightbox" data-title="Male and female Hooded Warblers, April 2026. Photo: Aeris Clarkson" href="assets/img/banding/hooded-warblers_full.jpg">
+          <img alt="A male and a female Hooded Warbler, each held in hand" class="img-fluid rounded shadow" src="assets/img/banding/hooded-warblers_thumb.jpg"/>
+        </a>
+        <p class="stats-note mt-2">Male (left) and female Hooded Warblers, April 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Student Research -->
+<!-- TO ADD once Nathan, Sarai, and Melody give permission: uncomment this section and fill in each project.
+<section class="section" id="student-research">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Student Research</h2>
+    <p>Undergraduates have used station data to carry out their own research projects.</p>
+  </div>
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="capture-card"><div class="body">
+          <span class="tag">YEAR · OUTCOME (e.g., poster)</span>
+          <h3>Project title</h3>
+          <p><strong>Student name.</strong> One- or two-sentence summary of the project.</p>
+        </div></div>
+      </div>
+      (copy the block above for each project)
+    </div>
+  </div>
+</section>
+-->
+
+<!-- People -->
+<section class="section" id="people">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Station Team</h2>
+  </div>
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4 justify-content-center">
+      <div class="col-lg-8">
+        <div class="person-card">
+          <img alt="Aeris Clarkson" src="assets/img/team/team-4.jpg"/>
+          <div>
+            <h3 class="mb-1">Aeris Clarkson</h3>
+            <p class="stats-note mb-2">Station Coordinator</p>
+            <p>Aeris Clarkson is a master’s student in Biology at Texas A&amp;M University working with Dr. Chris Butler. She has field experience across Texas, Arizona, Florida, California, and British Columbia, has banded more than 3,000 birds, and previously served as crew lead for the Yosemite MAPS Station. Her research focuses on avian movement ecology, including American Oystercatcher movements along the Texas coast and hummingbird migration and wintering patterns. At the Easterwood Banding Station, she coordinates banding activities and mentors students, helping them develop field skills and pursue their own research projects.</p>
+          </div>
+        </div>
+        <p class="mt-4 mb-0"><strong>Brady Schwab</strong>, Station Assistant</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section light-background" id="faq">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Frequently Asked Questions</h2>
+  </div>
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10" data-aos="fade-up" data-aos-delay="100">
+        <div class="faq-container">
+          <div class="faq-item faq-active">
+            <h3>Why band birds?</h3>
+            <div class="faq-content"><p>Each band carries a unique identification number that allows researchers to recognize an individual bird if it is encountered again. These encounters help researchers learn about bird movements, longevity, and use of particular locations. At the Easterwood Banding Station, we are especially interested in whether birds return to the site and how long they remain there.</p></div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+          <div class="faq-item">
+            <h3>Does banding hurt birds?</h3>
+            <div class="faq-content"><p>Bands are carefully sized to fit each bird. Using mist nets and handling birds carries a small risk of injury, and we work to keep that risk as low as possible through frequent net checks, trained supervision, and close attention to each bird’s condition. Bird safety is our priority, although even with these precautions, injuries can occasionally occur.</p></div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+          <div class="faq-item">
+            <h3>Does the band track the bird’s location?</h3>
+            <div class="faq-content"><p>No. A standard aluminum leg band is an identification marker, not a tracking device, so it does not transmit a signal. Researchers learn where a bird has been when it is encountered again and its band number is recorded.</p></div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+          <div class="faq-item">
+            <h3>What happens to the information collected?</h3>
+            <div class="faq-content"><p>The station’s records support long-term monitoring and student research. Banding records are also submitted to the U.S. Geological Survey’s Bird Banding Laboratory, which maintains data used by researchers studying bird populations, movements, and survival.</p></div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+          <div class="faq-item">
+            <h3>What should I do if I find a banded bird?</h3>
+            <div class="faq-content"><p>If you find a banded bird or can read a band number, report the encounter at <a href="https://www.reportband.gov" target="_blank" rel="noopener">reportband.gov</a>. Record the band number, date, and location, along with any photographs you can take without disturbing the bird. You do not need to capture a bird to report an encounter!</p></div>
+            <i class="faq-toggle bi bi-chevron-right"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="section" id="banding-gallery">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Birds of the Station</h2>
+    <p>A sample of the species captured at the Easterwood Banding Station. Click any photo to enlarge.</p>
+  </div>
+  <div class="container banding-gallery" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4 justify-content-center">
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Golden-winged Warbler, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/golden-winged-warbler_full.jpg"><img alt="Golden-winged Warbler held in hand" loading="lazy" src="assets/img/banding/golden-winged-warbler_thumb.jpg"/></a><p class="caption">Golden-winged Warbler<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Bay-breasted Warbler, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/bay-breasted-warbler_full.jpg"><img alt="Bay-breasted Warbler held in hand" loading="lazy" src="assets/img/banding/bay-breasted-warbler_thumb.jpg"/></a><p class="caption">Bay-breasted Warbler<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Chestnut-sided Warbler, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/chestnut-sided-warbler_full.jpg"><img alt="Chestnut-sided Warbler held in hand" loading="lazy" src="assets/img/banding/chestnut-sided-warbler_thumb.jpg"/></a><p class="caption">Chestnut-sided Warbler<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="American Redstart, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/american-redstart_full.jpg"><img alt="Male American Redstart held in hand" loading="lazy" src="assets/img/banding/american-redstart_thumb.jpg"/></a><p class="caption">American Redstart<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Wood Thrush, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/wood-thrush_full.jpg"><img alt="Wood Thrush held in hand" loading="lazy" src="assets/img/banding/wood-thrush_thumb.jpg"/></a><p class="caption">Wood Thrush<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Yellow Warbler, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/yellow-warbler_full.jpg"><img alt="Yellow Warbler held in hand" loading="lazy" src="assets/img/banding/yellow-warbler_thumb.jpg"/></a><p class="caption">Yellow Warbler<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Yellow-billed Cuckoo, May 2026. Photo: Aeris Clarkson" href="assets/img/banding/yellow-billed-cuckoo_full.jpg"><img alt="Yellow-billed Cuckoo held in hand" loading="lazy" src="assets/img/banding/yellow-billed-cuckoo_thumb.jpg"/></a><p class="caption">Yellow-billed Cuckoo<span>May 2026 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Blue-winged Warbler, April 2025. Photo: Brady Schwab" href="assets/img/banding/blue-winged-warbler_full.jpg"><img alt="Blue-winged Warbler held in hand" loading="lazy" src="assets/img/banding/blue-winged-warbler_thumb.jpg"/></a><p class="caption">Blue-winged Warbler<span>April 2025 · Photo: Brady Schwab</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Black-and-white Warbler, April 2025. Photo: Brady Schwab" href="assets/img/banding/black-and-white-warbler_full.jpg"><img alt="Black-and-white Warbler held in hand" loading="lazy" src="assets/img/banding/black-and-white-warbler_thumb.jpg"/></a><p class="caption">Black-and-white Warbler<span>April 2025 · Photo: Brady Schwab</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Chuck-will's-widow, April 2025. Photo: Aeris Clarkson" href="assets/img/banding/chuck-wills-widow_full.jpg"><img alt="Chuck-will's-widow held in hand" loading="lazy" src="assets/img/banding/chuck-wills-widow_thumb.jpg"/></a><p class="caption">Chuck-will’s-widow<span>April 2025 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="LeConte's Sparrow, December 2025. Photo: Brady Schwab" href="assets/img/banding/lecontes-sparrow_full.jpg"><img alt="LeConte's Sparrow held in hand" loading="lazy" src="assets/img/banding/lecontes-sparrow_thumb.jpg"/></a><p class="caption">LeConte’s Sparrow<span>December 2025 · Photo: Brady Schwab</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Red-breasted Nuthatch, October 2025. Photo: Aeris Clarkson" href="assets/img/banding/red-breasted-nuthatch_full.jpg"><img alt="Red-breasted Nuthatch held in hand" loading="lazy" src="assets/img/banding/red-breasted-nuthatch_thumb.jpg"/></a><p class="caption">Red-breasted Nuthatch<span>October 2025 · Photo: Aeris Clarkson</span></p></div>
+      <div class="col-lg-3 col-md-4 col-6"><a class="glightbox" data-gallery="birds" data-title="Golden-crowned Kinglet, February 2025. Photo: Brady Schwab" href="assets/img/banding/golden-crowned-kinglet_full.jpg"><img alt="Golden-crowned Kinglet held in hand" loading="lazy" src="assets/img/banding/golden-crowned-kinglet_thumb.jpg"/></a><p class="caption">Golden-crowned Kinglet<span>February 2025 · Photo: Brady Schwab</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Acknowledgments -->
+<section class="section light-background" id="acknowledgments">
+  <div class="container" data-aos="fade-up">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <h3>Acknowledgments</h3>
+        <p class="mb-0">We thank Rider Combs for supporting the Easterwood Banding Station and facilitating access to the site, Dr. Chris Butler for loaning equipment, and the students and volunteers whose time and effort make ongoing bird banding possible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- Scroll Top -->
+<a class="scroll-top d-flex align-items-center justify-content-center" href="#" id="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
+<!-- Preloader -->
+<div id="preloader"></div>
+<!-- Vendor JS Files -->
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/aos/aos.js"></script>
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+<script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+<!-- Main JS File -->
+<script src="assets/js/main.js"></script>
+</body>
+</html>
