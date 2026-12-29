@@ -42,6 +42,14 @@
   .news-list li { display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 88%); }
   .news-list li:last-child { border-bottom: none; }
   .news-date { flex: 0 0 96px; font-weight: 600; color: var(--accent-color); font-family: var(--nav-font); font-size: 14px; padding-top: 2px; }
+  .news-photo { display: block; width: 100%; max-width: 260px; margin-top: 12px; }
+  .news-photo img { border-radius: 6px; }
+  .news-credit { display: block; font-size: 13px; margin-top: 4px; color: color-mix(in srgb, var(--default-color), transparent 35%); }
+  .notice { padding: 14px 18px; margin-bottom: 12px; border-left: 4px solid var(--accent-color); border-radius: 4px; background: var(--surface-color, #fff); }
+  .notice p { margin: 0; }
+  details.news-older { margin-top: 20px; }
+  details.news-older summary { cursor: pointer; font-family: var(--heading-font); font-weight: 700; font-size: 20px; color: var(--heading-color); }
+  details.news-older h3 { font-size: 18px; margin: 14px 0 0; }
   .media-list { list-style: none; padding: 0; }
   .media-list li { padding: 8px 0; }
   .media-source { color: color-mix(in srgb, var(--default-color), transparent 35%); font-size: 14px; }
@@ -139,25 +147,45 @@
     <h2>News</h2>
   </div>
   <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <!-- Temporary notices. Each one shows from data-from through data-until (inclusive), then hides itself.
+         Delete a notice early if a position closes. -->
+    <div class="notice" data-until="2027-01-29"><p><strong>Join our 2027 Texas Gulf Coast field crew!</strong> We&rsquo;re hiring <a href="https://ornithologyexchange.org/jobs/board/short-term-positions/marsh-bird-crew-leader-texas-gulf-coast-r23238/" target="_blank">one crew leader</a> and <a href="https://ornithologyexchange.org/jobs/board/short-term-positions/marsh-bird-field-technicians-3-texas-gulf-coast-r23239/" target="_blank">three field technicians</a> to survey Eastern Black Rails and Mottled Ducks. Apply by January 29 for the crew leader position or to be considered in the first review of technician applications.</p></div>
+    <div class="notice" data-from="2027-01-30" data-until="2027-03-12" hidden><p>Applications for our <a href="https://ornithologyexchange.org/jobs/board/short-term-positions/marsh-bird-field-technicians-3-texas-gulf-coast-r23239/" target="_blank">FIREBIRD field technician positions</a> are open through March 12.</p></div>
+    <div class="notice" data-until="2027-01-14"><p>On January 14, Aeris Clarkson will present <a href="https://www.kellergardenclub.org/events-2-1/hummingbirds-natures-tiny-flying-jewels" target="_blank">Hummingbirds: Nature&rsquo;s Tiny Flying Jewels</a> to the Keller Garden Club. She&rsquo;ll share what banding can tell us about hummingbirds that spend the winter in Texas.</p></div>
     <div class="row gy-4">
       <div class="col-lg-7">
         <ul class="news-list">
+          <li><span class="news-date">Dec 2026</span><span>Aeris Clarkson and Brady Schwab banded an adult male Broad-billed Hummingbird in Central Texas. Is a hummingbird visiting your feeder this winter? <a href="https://aerisclarkson.github.io/wintering-hummingbirds.html#report" target="_blank">Report a sighting to Aeris</a>.<a class="glightbox news-photo" href="assets/img/gallery/BBIH_full.jpg" data-title="Adult male Broad-billed Hummingbird, December 2026. Photo courtesy of Aeris Clarkson"><img alt="Adult male Broad-billed Hummingbird held in hand, showing its red, black-tipped bill, blue throat and green underparts" class="img-fluid" height="600" loading="lazy" src="assets/img/gallery/BBIH_thumb.jpg" width="600"/></a><span class="news-credit">Photo courtesy of Aeris Clarkson</span></span></li>
+          <li><span class="news-date">Dec 2026</span><span>Aeris Clarkson spoke at the Matagorda Bay Mitigation Trust Research Symposium in Corpus Christi. Her research compares the daytime and nighttime home ranges of American Oystercatchers along the Texas coast.</span></li>
           <li><span class="news-date">Dec 2026</span><span>Dr. Butler presented &ldquo;Technology-Enabled Marshbird Monitoring: Lessons Learned From Eastern Black Rails&rdquo; at the 29th International Ornithological Congress in M&eacute;rida, Mexico.</span></li>
           <li><span class="news-date">Dec 2026</span><span>Undergraduate Angela Schettino was selected to give a DataBlitz talk and present a poster at the Biology Department&rsquo;s SPRC conference in February 2027.</span></li>
+          <li><span class="news-date">Nov 2026</span><span>Dr. Butler delivered a keynote address, &ldquo;Beyond the Bird in the Hand,&rdquo; at the <a href="https://inlandbirdbanding.org/ibba-meetings/" target="_blank">Inland Bird Banding Association&rsquo;s annual meeting</a> at the Oklahoma Biological Station on Lake Texoma. He discussed how researchers survey elusive rails.</span></li>
           <li><span class="news-date">Nov 2026</span><span>Truman Gilliam&rsquo;s paper on the projected distribution of common warthogs and its implications for African swine fever in North America was published in <a href="https://doi.org/10.1002/ece3.74784" target="_blank"><i>Ecology and Evolution</i></a>.</span></li>
           <li><span class="news-date">Nov 2026</span><span>Truman Gilliam&rsquo;s warthog poster won second place in the TxGIS Day 2026 Undergraduate Poster Competition.</span></li>
           <li><span class="news-date">Nov 2026</span><span>Tabitha Olsen received an Audubon Foundation of Texas grant ($1,000) for her nocturnal flight call study examining the usefulness of passive acoustic monitoring units. The project is a partnership with the Aggie Audubon Society student chapter and the Rio Brazos Audubon Society, linking scientific research with the broader bird-loving community in Bryan&ndash;College Station.</span></li>
+          <li><span class="news-date">Oct 2026</span><span>The <a href="banding-station.html">Easterwood Banding Station</a> celebrated its second anniversary on October 31. As of October 29, 22 participants had banded 923 birds, recorded 213 recaptures, and captured 80 species since the station opened in 2024.</span></li>
+          <li><span class="news-date">Oct 2026</span><span><a href="https://restoreactscienceprogram.noaa.gov/funding/noaa-awards-24-7-million-for-long-term-research-in-the-gulf" target="_blank">NOAA announced continued funding</a> for FIREBIRD through 2031. Texas A&amp;M&rsquo;s five-year subaward of $838,295 through the University of Illinois will support the Butler Lab&rsquo;s research on how prescribed fire affects Black Rails and Mottled Ducks in coastal marshes.</span></li>
           <li><span class="news-date">Aug 2026</span><span>Congratulations to Trevor Markwood on completing his M.Sc. thesis on how woody vegetation management affects Black Rail occupancy! Patrick Higgins joined the lab as a new M.Sc. student.</span></li>
+        </ul>
+        <details class="news-older">
+        <summary>Earlier news</summary>
+        <h3>2026</h3>
+        <ul class="news-list">
           <li><span class="news-date">Jul 2026</span><span>Aeris Clarkson won the Wilson Ornithological Society&rsquo;s <a href="https://wilsonsociety.org/2026/07/27/2026-student-presentation-award-winners/" target="_blank">Lynds Jones Prize</a> for the best student poster, &ldquo;Day-night movement and home range of breeding American Oystercatchers on the Texas coast,&rdquo; at the joint WOS&ndash;AFO meeting in Newport, Rhode Island.</span></li>
           <li><span class="news-date">Jul 2026</span><span>At the same meeting, Tabitha Olsen won the Association of Field Ornithologists&rsquo; <a href="https://afonet.org/grants-awards/student-presentation-awards/" target="_blank">Best Student Poster award</a> for &ldquo;<a href="https://doi.org/10.13140/RG.2.2.13256.89606" target="_blank">Beyond the Cordgrass: Quantifying Winter Habitat for Two Imperiled Marsh Birds</a>.&rdquo;</span></li>
           <li><span class="news-date">Jul 2026</span><span>Dr. Butler received a 2026 Association of Former Students College-Level Teaching Award from the Texas A&amp;M College of Arts and Sciences.</span></li>
+          <li><span class="news-date">Jul 2026</span><span>The FIREBIRD crew completed three rounds of Eastern Black Rail surveys at 140 points across the Texas Mid-Coast National Wildlife Refuge Complex, for a total of 420 survey visits.</span></li>
+          <li><span class="news-date">Feb 2026</span><span>Tabitha Olsen and Mark McDermott co-organized the Rio Brazos Audubon Society&rsquo;s first <a href="https://artsci.tamu.edu/biology/updates/beyond-the-backyard.html" target="_blank">Beyond the Backyard! conference</a>. Aeris Clarkson won first place for her poster with Brady Schwab on wintering Rufous Hummingbirds. Amelia Loveland took second place in the poster competition.</span></li>
           <li><span class="news-date">Feb 2026</span><span>Truman Gilliam won third place in the undergraduate poster competition at the Texas Chapter of The Wildlife Society&rsquo;s annual meeting in Galveston.</span></li>
           <li><span class="news-date">Jan 2026</span><span>Tabitha Olsen received research grants from the American Ornithological Society ($4,000), the Texas Ornithological Society ($2,500), and the Schubot Center for Avian Health ($1,500) to study diet and pesticide exposure in cliff and cave swallows.</span></li>
         </ul>
+        </details>
       </div>
       <div class="col-lg-5">
         <h3 style="font-size: 22px;">In the Media</h3>
         <ul class="media-list">
+          <li><a href="https://artsci.tamu.edu/biology/updates/beyond-the-backyard.html" target="_blank">Science Takes Flight at Inaugural &ldquo;Beyond the Backyard!&rdquo; Conference</a><br/><span class="media-source">Texas A&amp;M Biology, February 2026</span></li>
+          <li><a href="https://wildlife.org/wp-content/uploads/2026/07/TWP20.1winter26_DIGITAL_FINAL_accessible.pdf#page=9" target="_blank">Rail species are divided on their taste for invasive ants</a> (featuring the lab&rsquo;s rail diet study)<br/><span class="media-source"><i>The Wildlife Professional</i>, Winter 2026, p. 7</span></li>
           <li><a href="https://home.nps.gov/articles/eastern-black-rail-inventory-informs-pais-prescibed-fire-program.htm" target="_blank">Mysteries of the Eastern Black Rail: Species Inventory Informs Prescribed Fire Program at Padre Island National Seashore</a><br/><span class="media-source">National Park Service, May 2025</span></li>
           <li><a href="https://www.usgs.gov/labs/bird-banding-laboratory/news/notes-field-whats-a-sparrows-dinner-menu" target="_blank">Notes from the Field: What&rsquo;s a Sparrow&rsquo;s Dinner Menu?</a> (featuring Tabitha Olsen)<br/><span class="media-source">USGS Bird Banding Laboratory, 2025</span></li>
           <li><a href="https://artsci.tamu.edu/news/2025/01/nurturing-his-flock-chris-butler-commitment-to-student-growth.html" target="_blank">Nurturing His Flock: Chris Butler&rsquo;s Commitment to Student Growth</a><br/><span class="media-source">Texas A&amp;M College of Arts and Sciences, January 2025</span></li>
@@ -216,6 +244,14 @@
           <h3>Oystercatcher movements</h3>
           <p>Satellite telemetry of American Oystercatchers on the Texas coast, including day and night space use.</p>
           <p class="project-meta">Aeris Clarkson; with Gulf Coast Bird Observatory, Matagorda Bay Mitigation Trust</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-card">
+          <h3>Wintering hummingbirds in Texas</h3>
+          <p>Which hummingbirds spend the winter in Texas, and do individual birds return to the same sites each year? Aeris Clarkson uses banding and recapture records to investigate both questions.</p>
+          <p><a href="https://aerisclarkson.github.io/wintering-hummingbirds.html" target="_blank">Explore the project</a> &middot; <a href="https://aerisclarkson.github.io/wintering-hummingbirds.html#report" target="_blank">Report a winter hummingbird</a></p>
+          <p class="project-meta">Aeris Clarkson; with Brady Schwab</p>
         </div>
       </div>
       <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
@@ -428,11 +464,12 @@
 <div id="aeris" class="student-bio" style="margin-bottom: 40px;">
   <h3><strong>Aeris Clarkson</strong></h3>
   <p>
-    Aeris is a Master’s student in Biology in the Butler lab. She has field experience across Texas, Arizona, Florida, California, and British Columbia, has banded more than 3,000 birds, and previously served as crew lead for the Yosemite MAPS Station. Her research focuses on avian movement ecology, including American Oystercatcher movements along the Texas coast and hummingbird migration and wintering patterns. She also coordinates the lab’s <a href="banding-station.html">Easterwood Banding Station</a>, where she mentors students as they develop field skills and pursue their own research projects.
+    Aeris is a Master’s student in Biology in the Butler lab. She has field experience across Texas, Arizona, Florida, California, and British Columbia, has banded more than 3,000 birds, and previously served as crew lead for the Yosemite MAPS Station. Her research focuses on avian movement ecology, including American Oystercatcher movements along the Texas coast and <a href="https://aerisclarkson.github.io/wintering-hummingbirds.html" target="_blank">hummingbird migration and wintering patterns</a>. She also coordinates the lab’s <a href="banding-station.html">Easterwood Banding Station</a>, where she mentors students as they develop field skills and pursue their own research projects.
   </p>
   <p>
     <strong>Contact:</strong><br>
     <a href="mailto:aerisclarkson@tamu.edu">aerisclarkson@tamu.edu</a><br>
+    <a href="https://aerisclarkson.github.io/index.html" target="_blank">Personal website</a> |
     <a href="https://www.researchgate.net/profile/Aeris-Clarkson" target="_blank">ResearchGate</a> |
     <a href="https://orcid.org/0009-0004-6059-2041" target="_blank">ORCID</a> |
     <a href="https://ebird.org/profile/MjAwODY4OQ/world" target="_blank">eBird</a>
@@ -697,6 +734,15 @@ biogeographic divide informs the conservation of an imperiled fluvial fish. Ecol
   </div><!-- End Section Title -->
 
   <div class="container">
+<!-- FIREBIRD field crew: hides itself after March 12, 2027. Remove sooner if the positions close early. -->
+<div class="opportunity-block" data-aos="fade-up" data-aos-delay="100" data-until="2027-03-12">
+  <h3>2027 Field Crew &ndash; Texas Gulf Coast</h3>
+  <p>We&rsquo;re hiring a field crew to survey Eastern Black Rails and Mottled Ducks for the FIREBIRD project. See the postings for full details and how to apply.</p>
+  <ul>
+    <li data-until="2027-01-29"><a href="https://ornithologyexchange.org/jobs/board/short-term-positions/marsh-bird-crew-leader-texas-gulf-coast-r23238/" target="_blank">Marsh Bird Crew Leader</a> (one position): March 1 to August 15, 2027, $25.00/hour. Apply by January 29, 2027.</li>
+    <li><a href="https://ornithologyexchange.org/jobs/board/short-term-positions/marsh-bird-field-technicians-3-texas-gulf-coast-r23239/" target="_blank">Marsh Bird Field Technicians</a> (three positions): one from March 1 to August 15 and two from May 15 to August 15, 2027, $22.50/hour. Apply by March 12, 2027. The first review of applications is January 29.</li>
+  </ul>
+</div>
 <!-- Graduate Students -->
 <div class="opportunity-block" data-aos="fade-up" data-aos-delay="100">
   <h3>Graduate Students - PhD in Ecology and Evolutionary Biology (EEB)</h3>
@@ -938,6 +984,15 @@ biogeographic divide informs the conservation of an imperiled fluvial fish. Ecol
 <a class="scroll-top d-flex align-items-center justify-content-center" href="#" id="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
 <!-- Preloader -->
 <div id="preloader"></div>
+<!-- Show or hide dated notices (Central Time) -->
+<script>
+  (function () {
+    var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      el.hidden = today > el.dataset.until || (el.dataset.from && today < el.dataset.from);
+    });
+  })();
+</script>
 <!-- Vendor JS Files -->
 <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="assets/vendor/aos/aos.js"></script>
